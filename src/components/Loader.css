@@ -876,6 +876,20 @@
 .ld-wall-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 8px; justify-items: center; }
 .ld-wall-slot .ld-chit { position: relative; left: auto; top: auto; }
 
+/* closing RSVP at the end of the page */
+.ld-final { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px 24px 96px; } /* bottom room keeps the button clear of the sound control */
+.ld-final .ld-details-title { margin-top: 10px; font-family: 'Segoe Script', 'Segoe Script Web', 'Courgette', cursive; letter-spacing: .01em; word-spacing: 0; } /* whole line in the script font */
+.ld-final-btn {
+  margin-top: 26px; padding: 16px 54px 16px calc(54px + .24em); border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #8f7fcf; color: #fffdf6; text-decoration: none;
+  font: 700 17px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .24em;
+  box-shadow: 0 10px 24px rgba(106, 91, 171, .35), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .2s, box-shadow .2s;
+}
+.ld-final-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(106, 91, 171, .42), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.ld-final-btn:active { transform: scale(.97); }
+
 .ld-signoff {
   position: relative; margin-top: 64px; height: 44px; overflow: hidden;
   background: #fdf3c2;
@@ -973,6 +987,8 @@
   .ld-wall-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 34px 16px; }
   .ld-wall-empty { font-size: 24px; }
   .ld-toast { font-size: 11px; padding: 13px 24px; }
+  .ld-final { padding: 80px 24px 110px; }
+  .ld-final-btn { padding: 18px 64px 18px calc(64px + .24em); font-size: 19px; }
   .ld-signoff { margin-top: 90px; height: 52px; }
   .ld-signoff-set b { font-size: 15px; }
 }

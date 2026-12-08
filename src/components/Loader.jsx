@@ -1028,6 +1028,13 @@ function ActivationCentres() {
         </div>
       </div>
 
+      {/* closing RSVP, under the strip, in case they missed the yoga mat */}
+      <div className="ld-final">
+        <p className="ld-details-eyebrow">13 dec · 7 am · bar bank juhu</p>
+        <h3 className="ld-details-title ld-title-mix">see you on <em>sunday</em></h3>
+        <a className="ld-final-btn" href={RSVP_URL} target="_blank" rel="noreferrer">RSVP</a>
+      </div>
+
       {toast && <div className="ld-toast">{toast}</div>}
     </section>
   )
@@ -1324,7 +1331,7 @@ const MUSIC_URL = '/audio/theme.mp3'
 const DUCK_ALARM = 0.35 // song level while the alarm rings (share of the slider volume)
 const DUCK_SPLASH = 0.45 // song level during the splash
 const sound = {
-  music: null, alarm: null, ctx: null, fx: null, alarmTimer: 0, duckTween: null, stopped: false, ringing: false,
+  music: null, alarm: null, ctx: null, fx: null, musicGain: null, alarmGain: null, alarmTimer: 0, duckTween: null, stopped: false, ringing: false,
   volume: 0.7, muted: false, duck: 1,
   // the song: start it as soon as the page opens; if the browser blocks that, start on the first tap
   start() {
@@ -1356,7 +1363,10 @@ const sound = {
       }
       ;['pointerdown', 'touchend', 'keydown'].forEach((ev) => window.addEventListener(ev, kick, true))
       // pause when they leave the tab / lock the phone, carry on when they come back
-      document.addEventListener('visibilitychange', () => { if (document.hidden) this.music.pause(); else this.play() })
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) this.music.pause()
+        else { this.ctx?.resume().catch(() => {}); this.play() }
+      })
     }
     this.play()
   },
@@ -1364,12 +1374,19 @@ const sound = {
   // the song's real volume = slider × duck (lowered under the alarm / splash), or silent when muted
   applyLevel() {
     if (!this.music) return
+    const level = Math.max(0, Math.min(1, this.volume * this.duck))
     this.music.muted = this.muted
-    this.music.volume = Math.max(0, Math.min(1, this.volume * this.duck))
-    if (this.alarm) { this.alarm.muted = this.muted; this.alarm.volume = this.volume }
+    if (this.musicGain) this.musicGain.gain.value = this.muted ? 0 : level // iPhone: volume through Web Audio
+    else this.music.volume = level
+    if (this.alarm) { this.alarm.muted = this.muted; if (this.alarmGain) this.alarmGain.gain.value = this.muted ? 0 : this.volume; else this.alarm.volume = this.volume }
     if (this.fx) this.fx.gain.value = this.muted ? 0 : this.volume
   },
   setVolume(v) { this.volume = v; this.applyLevel() },
+  canSetVolume() {
+    const a = new Audio()
+    a.volume = 0.5
+    return a.volume === 0.5 // false on iPhone/iPad
+  },
   setMuted(m) { this.muted = m; this.applyLevel() },
   duckTo(level, secs) {
     this.duckTween?.kill()
@@ -1383,6 +1400,18 @@ const sound = {
       this.ctx = new AC()
       this.fx = this.ctx.createGain()
       this.fx.connect(this.ctx.destination)
+      // iPhones/iPads don't let websites change an <audio>'s volume (it's always 100%), so there the song is
+      // sent through Web Audio instead, where a gain node can turn it down. Done here, inside a tap, so it's allowed.
+      if (!this.canSetVolume() && this.music) {
+        try {
+          this.musicGain = this.ctx.createGain()
+          this.ctx.createMediaElementSource(this.music).connect(this.musicGain).connect(this.ctx.destination)
+          if (this.alarm) {
+            this.alarmGain = this.ctx.createGain()
+            this.ctx.createMediaElementSource(this.alarm).connect(this.alarmGain).connect(this.ctx.destination)
+          }
+        } catch { this.musicGain = null; this.alarmGain = null }
+      }
       this.applyLevel()
     }
     if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {})
