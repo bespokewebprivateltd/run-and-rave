@@ -20,7 +20,7 @@ function Runner() {
   )
 }
 
-// Line-art twin-bell alarm clock, hands at 7:00.
+// Line-art twin-bell alarm clock, hands at 6:30.
 function Clock() {
   return (
     <svg className="ld-clock-svg" viewBox="0 0 250 270">
@@ -60,11 +60,11 @@ function Clock() {
           <line x1="193" y1="152" x2="183" y2="152" strokeWidth="2.2" />
           <line x1="125" y1="220" x2="125" y2="210" strokeWidth="2.2" />
           <line x1="57" y1="152" x2="67" y2="152" strokeWidth="2.2" />
-          <line x1="125" y1="152" x2="125" y2="114" strokeWidth="3.2" transform="rotate(210 125 152)" />
-          <line x1="125" y1="152" x2="125" y2="96" strokeWidth="2" />
+          <line x1="125" y1="152" x2="125" y2="114" strokeWidth="3.2" transform="rotate(195 125 152)" />
+          <line x1="125" y1="152" x2="125" y2="96" strokeWidth="2" transform="rotate(180 125 152)" />
         </g>
         <circle className="ld-clock-pin" cx="125" cy="152" r="6" fill="#f8bc92" />
-        <text x="125" y="200" className="ld-clock-label">7:00 AM</text>
+        <text x="125" y="126" className="ld-clock-label">6:30 AM</text>
       </g>
     </svg>
   )
@@ -229,7 +229,7 @@ function Ticket() {
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Bar+Bank+Juhu+Mumbai'
 
 const BIBS = [
-  { color: '#5d94cb', title: 'THE DATE', icon: 'date', info: '13 DEC, SUNDAY', size: 44, line: 'TIME : 7 AM', rot: -2.5 },
+  { color: '#5d94cb', title: 'THE DATE', icon: 'date', info: '13 DEC, SUNDAY', size: 44, line: 'TIME : 6:30 AM', rot: -2.5 },
   { color: '#ee8b5a', title: 'THE VENUE', icon: 'venue', info: 'BAR BANK JUHU', size: 44, link: 'OPEN IN GOOGLE MAPS ↗', rot: 2 },
   { color: '#8f7fcf', title: 'THE DRESS CODE', icon: 'wear', info: 'ATHLEISURE', size: 54, line: 'COMFY · SPORTY · STYLISH', lineSize: 15, rot: -1.5 },
 ]
@@ -1030,7 +1030,7 @@ function ActivationCentres() {
 
       {/* closing RSVP, under the strip, in case they missed the yoga mat */}
       <div className="ld-final">
-        <p className="ld-details-eyebrow">13 dec · 7 am · bar bank juhu</p>
+        <p className="ld-details-eyebrow">13 dec · 6:30 am · bar bank juhu</p>
         <h3 className="ld-details-title ld-title-mix">see you on <em>sunday</em></h3>
         <a className="ld-final-btn" href={RSVP_URL} target="_blank" rel="noreferrer">RSVP</a>
       </div>
@@ -1400,18 +1400,6 @@ const sound = {
       this.ctx = new AC()
       this.fx = this.ctx.createGain()
       this.fx.connect(this.ctx.destination)
-      // iPhones/iPads don't let websites change an <audio>'s volume (it's always 100%), so there the song is
-      // sent through Web Audio instead, where a gain node can turn it down. Done here, inside a tap, so it's allowed.
-      if (!this.canSetVolume() && this.music) {
-        try {
-          this.musicGain = this.ctx.createGain()
-          this.ctx.createMediaElementSource(this.music).connect(this.musicGain).connect(this.ctx.destination)
-          if (this.alarm) {
-            this.alarmGain = this.ctx.createGain()
-            this.ctx.createMediaElementSource(this.alarm).connect(this.alarmGain).connect(this.ctx.destination)
-          }
-        } catch { this.musicGain = null; this.alarmGain = null }
-      }
       this.applyLevel()
     }
     if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {})
@@ -1963,14 +1951,8 @@ export default function Loader({ onDone }) {
   }
 
   const [muted, setMuted] = useState(false)
-  const [volume, setVolume] = useState(sound.volume)
   const toggleMute = () => { const m = !muted; setMuted(m); sound.setMuted(m) }
-  const changeVolume = (e) => {
-    const v = Number(e.target.value)
-    setVolume(v); sound.setVolume(v)
-    if (muted && v > 0) { setMuted(false); sound.setMuted(false) }
-  }
-  useEffect(() => { sound.start(); sound.setVolume(volume); sound.setMuted(muted) }, [sound]) // the song starts with the page (and restarts cleanly after a hot reload while developing)
+  useEffect(() => { sound.start(); sound.setMuted(muted) }, [sound]) // the song starts with the page (and restarts cleanly after a hot reload while developing)
 
   const submitName = (e) => {
     e.preventDefault()
@@ -1984,14 +1966,10 @@ export default function Loader({ onDone }) {
 
   return (
     <div className="ld" ref={root}>
-      {/* sound, top-right: a volume slider and the round mute button */}
+      {/* sound: the round mute button, bottom-right */}
       <div className="ld-sound">
-        <div className="ld-vol-wrap">
-          <input className="ld-vol" type="range" min="0" max="1" step="0.01" value={muted ? 0 : volume}
-            onInput={changeVolume} onChange={changeVolume} aria-label="Volume" style={{ '--v': `${(muted ? 0 : volume) * 100}%` }} />
-        </div>
         <button type="button" className="ld-mute" onClick={toggleMute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
-          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />{muted || volume === 0 ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />}</svg>
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />{muted ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />}</svg>
         </button>
       </div>
       <div className="ld-haze" />

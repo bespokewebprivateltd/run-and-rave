@@ -154,29 +154,17 @@
 .ld-ask-btn:active { transform: scale(.96); }
 .ld-ask-btn:disabled { opacity: .7; cursor: default; box-shadow: 0 0 10px 1px rgba(255, 214, 180, .45); }
 
-/* sound, top-right: a volume slider and the round mute button */
+/* sound: the round mute button, bottom-right */
 .ld-sound { position: absolute; bottom: 14px; right: 14px; z-index: 60; display: flex; align-items: center; gap: 8px; }
-.ld-vol-wrap, .ld-mute {
+.ld-mute {
   border: 1px solid rgba(255, 255, 255, .5); background: rgba(75, 46, 26, .28); /* reads on the blue sky and the cream pages */
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: 0 6px 18px rgba(30, 70, 120, .18);
-}
-.ld-vol-wrap { height: 38px; padding: 0 14px; border-radius: 999px; display: flex; align-items: center; box-sizing: border-box; }
-.ld-mute {
   width: 38px; height: 38px; padding: 0; border-radius: 50%; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
 .ld-mute svg { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(20, 60, 110, .35)); }
 .ld-mute svg path:first-child { fill: #fff; }
-.ld-vol {
-  -webkit-appearance: none; appearance: none; display: block; width: 80px; height: 22px; margin: 0; padding: 0;
-  background: transparent; cursor: pointer; touch-action: none;
-}
-.ld-vol::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #fff var(--v), rgba(255, 255, 255, .35) var(--v)); }
-.ld-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(20, 40, 70, .35); }
-.ld-vol::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .35); }
-.ld-vol::-moz-range-progress { height: 4px; border-radius: 4px; background: #fff; }
-.ld-vol::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(20, 40, 70, .35); }
 
 /* runners */
 .ld-runners {
