@@ -20,7 +20,7 @@ function Runner() {
   )
 }
 
-// Line-art twin-bell alarm clock, hands at 6:30.
+// Line-art twin-bell alarm clock, hands at 7:00.
 function Clock() {
   return (
     <svg className="ld-clock-svg" viewBox="0 0 250 270">
@@ -60,11 +60,11 @@ function Clock() {
           <line x1="193" y1="152" x2="183" y2="152" strokeWidth="2.2" />
           <line x1="125" y1="220" x2="125" y2="210" strokeWidth="2.2" />
           <line x1="57" y1="152" x2="67" y2="152" strokeWidth="2.2" />
-          <line x1="125" y1="152" x2="125" y2="114" strokeWidth="3.2" transform="rotate(195 125 152)" />
-          <line x1="125" y1="152" x2="125" y2="96" strokeWidth="2" transform="rotate(180 125 152)" />
+          <line x1="125" y1="152" x2="125" y2="114" strokeWidth="3.2" transform="rotate(210 125 152)" />
+          <line x1="125" y1="152" x2="125" y2="96" strokeWidth="2" />
         </g>
         <circle className="ld-clock-pin" cx="125" cy="152" r="6" fill="#f8bc92" />
-        <text x="125" y="126" className="ld-clock-label">6:30 AM</text>
+        <text x="125" y="200" className="ld-clock-label">7:00 AM</text>
       </g>
     </svg>
   )
@@ -229,7 +229,7 @@ function Ticket() {
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Bar+Bank+Juhu+Mumbai'
 
 const BIBS = [
-  { color: '#5d94cb', title: 'THE DATE', icon: 'date', info: '13 DEC, SUNDAY', size: 44, line: 'TIME : 6:30 AM', rot: -2.5 },
+  { color: '#5d94cb', title: 'THE DATE', icon: 'date', info: '13 DEC, SUNDAY', size: 44, line: 'TIME : 7 AM', rot: -2.5 },
   { color: '#ee8b5a', title: 'THE VENUE', icon: 'venue', info: 'BAR BANK JUHU', size: 44, link: 'OPEN IN GOOGLE MAPS ↗', rot: 2 },
   { color: '#8f7fcf', title: 'THE DRESS CODE', icon: 'wear', info: 'ATHLEISURE', size: 54, line: 'COMFY · SPORTY · STYLISH', lineSize: 15, rot: -1.5 },
 ]
@@ -1030,7 +1030,7 @@ function ActivationCentres() {
 
       {/* closing RSVP, under the strip, in case they missed the yoga mat */}
       <div className="ld-final">
-        <p className="ld-details-eyebrow">13 dec · 6:30 am · bar bank juhu</p>
+        <p className="ld-details-eyebrow">13 dec · 7 am · bar bank juhu</p>
         <h3 className="ld-details-title ld-title-mix">see you on <em>sunday</em></h3>
         <a className="ld-final-btn" href={RSVP_URL} target="_blank" rel="noreferrer">RSVP</a>
       </div>
