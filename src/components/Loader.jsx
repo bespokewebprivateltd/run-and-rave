@@ -193,7 +193,6 @@ const TICKET_PATH = (() => {
 const BRANDS = [
   { name: 'The Croffle Guys', src: '/assets/brands/croffle-guys.png', h: 40 },
   { name: 'Boost Labs', src: '/assets/brands/boost-labs.png', h: 34 },
-  { name: 'Kinda', src: '/assets/brands/kinda.png', h: 32 },
   { name: 'The Pilates Studio', src: '/assets/brands/pilates-studio.png', h: 38 },
   { name: 'Tako', src: '/assets/brands/tako.png', h: 22 },
   { name: 'Copo', src: '/assets/brands/copo.png', h: 36 },
