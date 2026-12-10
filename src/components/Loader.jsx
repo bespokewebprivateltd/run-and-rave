@@ -298,7 +298,7 @@ function Bib({ b }) {
 
 // ---------- RSVP · a yoga mat that unrolls on tap ----------
 const IG_TAGS = ['barbank', 'sortmyscene', 'thesundayclub.ai'] // Instagram handles shown on the mat (each links to its profile)
-const RSVP_URL = 'https://sortmyscene.com/event/the-sunday-club-dec-06-2026'
+const RSVP_URL = 'https://sortmyscene.com/event/the-sunday-club-dec-06-2026/promoter/BRUHHR'
 const MAT = { c: '#8f7fcf', d: '#6a5bab', l: '#b2a6e4', w: 340, top: 30, bottom: 230 }
 const MAT_WIDE_MQ = '(min-width: 900px)' // laptop: a longer, thinner mat
 const isWide = () => typeof window !== 'undefined' && window.matchMedia(MAT_WIDE_MQ).matches
