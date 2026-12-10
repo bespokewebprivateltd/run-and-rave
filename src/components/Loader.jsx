@@ -298,7 +298,7 @@ function Bib({ b }) {
 
 // ---------- RSVP · a yoga mat that unrolls on tap ----------
 const IG_TAGS = ['barbank', 'sortmyscene', 'thesundayclub.ai'] // Instagram handles shown on the mat (each links to its profile)
-const RSVP_URL = 'https://sortmyscene.com/event/the-sunday-club-dec-13-2026'
+const RSVP_URL = 'https://sortmyscene.com/event/the-sunday-club-dec-06-2026'
 const MAT = { c: '#8f7fcf', d: '#6a5bab', l: '#b2a6e4', w: 340, top: 30, bottom: 230 }
 const MAT_WIDE_MQ = '(min-width: 900px)' // laptop: a longer, thinner mat
 const isWide = () => typeof window !== 'undefined' && window.matchMedia(MAT_WIDE_MQ).matches
@@ -457,7 +457,7 @@ function YogaMat({ onUnroll }) {
           <small>R S V P</small>
           <p>to rsvp for the sunday club,<br /><em>click the button below</em></p>
           <a className="ld-mat-btn" href={RSVP_URL} target="_blank" rel="noreferrer" style={{ color: c }}
-            onClick={(e) => e.stopPropagation()}>RSVP</a>
+            onClick={(e) => e.stopPropagation()}>Buy Now</a>
           <div className="ld-mat-tags">
             <span>don&apos;t forget to tag us</span>
             <div>
@@ -1022,7 +1022,7 @@ function ActivationCentres() {
       <div className="ld-final">
         <p className="ld-details-eyebrow">13 dec · 7 am · bar bank juhu</p>
         <h3 className="ld-details-title ld-title-mix">see you on <em>sunday</em></h3>
-        <a className="ld-final-btn" href={RSVP_URL} target="_blank" rel="noreferrer">RSVP</a>
+        <a className="ld-final-btn" href={RSVP_URL} target="_blank" rel="noreferrer">Buy Now</a>
       </div>
 
       {toast && <div className="ld-toast">{toast}</div>}
