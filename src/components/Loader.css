@@ -643,8 +643,8 @@
 ------------------------------------------------------------ */
 .ld-rsvp {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  box-sizing: border-box; min-height: 100vh; min-height: 100svh; /* the RSVP gets a whole screen to itself */
-  padding: 56px 0 72px;
+  box-sizing: border-box; /* phones: hug the content, no empty gap below the mat */
+  padding: 56px 0 28px;
   background:
     radial-gradient(70% 30% at 100% 70%, rgba(253, 226, 138, .5), transparent 70%),
     linear-gradient(180deg, #fffdf8 0%, #fdf6e3 55%, #fbecc4 100%);
@@ -678,6 +678,7 @@
   margin: 18px 0 0; font-family: var(--ld-font-small); font-weight: 600; font-size: 9.5px;
   letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; color: #4f86bf;
 }
+.ld-mat.is-open + .ld-mat-hint { display: none; } /* once unrolled, the faded hint stops holding space */
 .ld-mat-copy {
   position: absolute; left: 3%; right: 3%; top: 15%; height: 76%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -942,7 +943,7 @@
   .ld-details-head { flex-basis: 100%; margin-bottom: 0; }
 
   /* RSVP: a bigger mat */
-  .ld-rsvp { padding: 60px 0 80px; }
+  .ld-rsvp { min-height: 100vh; min-height: 100svh; padding: 60px 0 80px; } /* laptop: the RSVP gets a whole screen */
   .ld-trinket-paddle { left: 8%; top: 40px; width: 170px; height: 170px; }
   .ld-rsvp-head { margin-bottom: 40px; }
   .ld-mat { width: min(1000px, 82vw); }

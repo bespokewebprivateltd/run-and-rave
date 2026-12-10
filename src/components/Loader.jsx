@@ -346,7 +346,7 @@ const MAT_FLAT = { body: '' }
 // switch the mat between its phone and laptop shape (also when the screen is resized)
 function setMatShape(wide) {
   MAT.w = wide ? 700 : 340
-  MAT.bottom = wide ? 225 : 230
+  MAT.bottom = wide ? 225 : 275 // phones: a taller mat so the button + Instagram handles fit on it
   const { w: W, top: T, bottom: B } = MAT, r = 8
   MAT_FLAT.body = `M${r} ${T} L${W - r} ${T} Q${W} ${T} ${W} ${T + r} L${W} ${B - r} Q${W} ${B} ${W - r} ${B} L${r} ${B} Q0 ${B} 0 ${B - r} L0 ${T + r} Q0 ${T} ${r} ${T} Z`
 }
@@ -453,7 +453,7 @@ function YogaMat({ onUnroll }) {
 
         <i className="ld-mat-ring" /><i className="ld-mat-ring" />
 
-        <div className="ld-mat-copy" style={wide ? { top: `${(T / (B + 30)) * 100}%`, height: `${((B - T) / (B + 30)) * 100}%` } : undefined}> {/* laptop: sits exactly on the mat */}
+        <div className="ld-mat-copy" style={{ top: `${(T / (B + 30)) * 100}%`, height: `${((B - T) / (B + 30)) * 100}%` }}> {/* sits exactly on the mat */}
           <small>R S V P</small>
           <p>to rsvp for the sunday club,<br /><em>click the button below</em></p>
           <a className="ld-mat-btn" href={RSVP_URL} target="_blank" rel="noreferrer" style={{ color: c }}
