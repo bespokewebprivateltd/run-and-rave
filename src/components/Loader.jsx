@@ -454,8 +454,8 @@ function YogaMat({ onUnroll }) {
         <i className="ld-mat-ring" /><i className="ld-mat-ring" />
 
         <div className="ld-mat-copy" style={wide ? { top: `${(T / (B + 30)) * 100}%`, height: `${((B - T) / (B + 30)) * 100}%` } : undefined}> {/* laptop: sits exactly on the mat */}
-          <small>R S V P</small>
-          <p>to rsvp for the sunday club,<br /><em>click the button below</em></p>
+          <small>T I C K E T S</small>
+          <p>to get your ticket for the sunday club,<br /><em>click the button below</em></p>
           <a className="ld-mat-btn" href={RSVP_URL} target="_blank" rel="noreferrer" style={{ color: c }}
             onClick={(e) => e.stopPropagation()}>Buy Now</a>
           <div className="ld-mat-tags">
