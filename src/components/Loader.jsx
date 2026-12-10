@@ -352,7 +352,7 @@ function setMatShape(wide) {
 }
 setMatShape(isWide())
 
-// Little line drawings around the RSVP: a gold paddle + ball (top left), an orange smoothie (bottom right), a few sparkles.
+// Little line drawings around the RSVP: a gold paddle + ball (top left) and a few sparkles.
 const SPARKLES = [
   { x: '38%', y: '14%', r: 7, c: 'gold' }, { x: '8%', y: '25%', r: 5, c: 'gold' }, { x: '88%', y: '30%', r: 6, c: 'gold' },
   { x: '11%', y: '66%', r: 5, c: 'org' }, { x: '69%', y: '76%', r: 6, c: 'org' }, { x: '92%', y: '72%', r: 4, c: 'gold' }, { x: '64%', y: '94%', r: 5, c: 'gold' },
@@ -373,15 +373,6 @@ function RsvpTrinkets() {
           <circle className="ld-tl ld-tl-gold ld-tf" r="12" />
           <g className="ld-tl ld-tl-gold"><circle cx="-4" cy="-4" r="1.4" /><circle cx="4" cy="-5" r="1.4" /><circle cx="0" cy="2" r="1.4" /><circle cx="5" cy="4" r="1.4" /><circle cx="-5" cy="5" r="1.4" /></g>
           <path className="ld-tl ld-tl-gold" d="M-22 14 q-6 4 -12 2 M-20 20 q-6 3 -11 2" opacity=".7" />
-        </g>
-      </svg>
-      <svg className="ld-trinket ld-trinket-drink" viewBox="0 0 80 110">
-        <g transform="translate(38 66) rotate(10)">
-          <path className="ld-tl ld-tl-org ld-tf" d="M-20 -26 H20 L15 34 H-15 Z" />
-          <path className="ld-tl ld-tl-org" d="M-18 -8 H18" />
-          <path className="ld-tl ld-tl-org" d="M6 -26 L16 -56 L26 -56" />
-          <path className="ld-tl ld-tl-org" d="M-26 -30 a12 12 0 0 1 20 -8" />
-          <path className="ld-tl ld-tl-org" d="M-24 -30 l6 -8 M-16 -32 l2 -8" />
         </g>
       </svg>
       {SPARKLES.map((s, i) => (
