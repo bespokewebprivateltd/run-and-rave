@@ -554,12 +554,14 @@
 /* brand logos sliding past, fading out at both edges */
 .ld-brands { width: 100%; opacity: 0; }
 .ld-brands-strip {
-  height: 48px; overflow: hidden;
+  height: 60px; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 .ld-brands-track { display: flex; width: max-content; height: 100%; animation: ld-marquee 26s linear infinite; }
 .ld-brands-set { display: flex; align-items: center; }
+/* only a logo or two: sit still in the middle instead of sliding */
+.ld-brands-track.is-still { width: 100%; justify-content: center; animation: none; }
 /* every logo gets the same width slot, so they're evenly spaced however wide or narrow they are */
 .ld-brand { flex: none; width: 112px; display: flex; align-items: center; justify-content: center; }
 .ld-brands-set img { display: block; height: var(--h); width: auto; opacity: .85; user-select: none; -webkit-user-drag: none; }
@@ -643,8 +645,8 @@
 ------------------------------------------------------------ */
 .ld-rsvp {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  box-sizing: border-box; /* phones: hug the content, no empty gap below the mat */
-  padding: 56px 0 28px;
+  box-sizing: border-box; /* sized to its content, so the activation centres follow close below */
+  padding: 48px 0 20px;
   background:
     radial-gradient(70% 30% at 100% 70%, rgba(253, 226, 138, .5), transparent 70%),
     linear-gradient(180deg, #fffdf8 0%, #fdf6e3 55%, #fbecc4 100%);
@@ -678,7 +680,6 @@
   margin: 18px 0 0; font-family: var(--ld-font-small); font-weight: 600; font-size: 9.5px;
   letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; color: #4f86bf;
 }
-.ld-mat.is-open + .ld-mat-hint { display: none; } /* once unrolled, the faded hint stops holding space */
 .ld-mat-copy {
   position: absolute; left: 3%; right: 3%; top: 15%; height: 76%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -709,7 +710,7 @@
    Activation centres (market stalls) + wellness wall
 ------------------------------------------------------------ */
 .ld-ac {
-  position: relative; padding: 18px 0 80px;
+  position: relative; padding: 0 0 80px;
   background:
     radial-gradient(70% 22% at 100% 22%, rgba(253, 226, 138, .5), transparent 70%),
     radial-gradient(70% 22% at 0% 60%, rgba(111, 166, 214, .14), transparent 70%),
@@ -929,7 +930,7 @@
   .ld-scroll-cue span { font-size: 10.5px; }
   .ld-below { gap: 30px; }
   .ld-brands { width: min(760px, 70%); }
-  .ld-brands-strip { height: 58px; }
+  .ld-brands-strip { height: 70px; }
   .ld-brand { width: 140px; }
   .ld-brands-set img { height: calc(var(--h) * 1.2); }
 
@@ -943,7 +944,7 @@
   .ld-details-head { flex-basis: 100%; margin-bottom: 0; }
 
   /* RSVP: a bigger mat */
-  .ld-rsvp { min-height: 100vh; min-height: 100svh; padding: 60px 0 80px; } /* laptop: the RSVP gets a whole screen */
+  .ld-rsvp { padding: 56px 0 56px; }
   .ld-trinket-paddle { left: 8%; top: 40px; width: 170px; height: 170px; }
   .ld-rsvp-head { margin-bottom: 40px; }
   .ld-mat { width: min(1000px, 82vw); }
@@ -958,7 +959,7 @@
   .ld-mat-tags a { font-size: 14px; }
 
   /* activation centres */
-  .ld-ac { padding: 60px 0 110px; }
+  .ld-ac { padding: 16px 0 110px; }
   .ld-ac-lede { max-width: 440px; font-size: 14px; }
   .ld-street { max-width: 760px; gap: 40px; margin-top: 44px; }
   .ld-stall-block { margin-top: 44px; }
@@ -998,3 +999,41 @@
 @media (prefers-reduced-motion: reduce) {
   .ld-rays, .ld-reflection, .ld-toggle-text, .ld-signoff-track, .ld-figure-svg, .ld-scroll-cue svg, .ld-mat-roll, .ld-mat-ring { animation: none; }
 }
+
+/* ---------- christmas edition ---------- */
+/* santa hat: fur band sits ~a quarter of the way down the sun / knob */
+.ld-hat {
+  position: absolute; left: -10%; top: -66%; width: 120%; height: auto;
+  overflow: visible; pointer-events: none;
+  transform: rotate(-8deg); transform-origin: 50% 85%;
+  filter: drop-shadow(0 3px 6px rgba(90, 60, 40, .18));
+}
+.ld-knob .ld-hat { left: -12.5%; top: -70%; width: 125%; transform: rotate(-6deg); }
+
+/* garland swags along the top */
+.ld-garland {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 4;
+  display: flex; height: 80px; pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(20, 40, 20, .25));
+}
+.ld-garland svg { height: 80px; overflow: visible; flex: none; }
+.ld-garland-intro { z-index: 5; opacity: 0; }
+.ld-garland-light { animation: ld-twinkle 1.6s ease-in-out infinite alternate; }
+@keyframes ld-twinkle { from { opacity: .55; } to { opacity: 1; } }
+.ld-final { position: relative; padding-top: 96px; }
+
+/* snowfall */
+.ld-snow { position: absolute; inset: 0; z-index: 55; overflow: hidden; pointer-events: none; }
+.ld-snow i {
+  position: absolute; top: -12px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 3px rgba(80, 110, 150, .35);
+  animation-name: ld-snowfall; animation-timing-function: linear; animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes ld-snowfall {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(var(--sw), 52vh, 0); }
+  100% { transform: translate3d(0, 106vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .ld-snow { display: none; } .ld-garland-light { animation: none; } }
+@media (min-width: 900px) { .ld-final { padding-top: 110px; } }

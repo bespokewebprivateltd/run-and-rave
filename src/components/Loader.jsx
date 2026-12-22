@@ -191,15 +191,10 @@ const TICKET_PATH = (() => {
 
 // brand logos in public/assets/brands, all drawn in the same brown. h = height on a phone (balances wide vs tall logos)
 const BRANDS = [
-  { name: 'The Croffle Guys', src: '/assets/brands/croffle-guys.png', h: 40 },
-  { name: 'Boost Labs', src: '/assets/brands/boost-labs.png', h: 34 },
-  { name: 'The Pilates Studio', src: '/assets/brands/pilates-studio.png', h: 38 },
-  { name: 'Tako', src: '/assets/brands/tako.png', h: 22 },
-  { name: 'Copo', src: '/assets/brands/copo.png', h: 36 },
-  { name: 'Beta', src: '/assets/brands/beta.png', h: 32 },
-  { name: 'Dayly', src: '/assets/brands/dayly.png', h: 25 },
-  { name: "D'Tour", src: '/assets/brands/dtour.png', h: 16 },
+  { name: 'A29 Wellbeing', src: '/assets/brands/a29-wellbeing.png', h: 54 },
+  // add the rest here as they come onboard; the strip starts sliding once there are 4 or more
 ]
+const BRANDS_SLIDE = BRANDS.length >= 4
 
 function Ticket() {
   return (
@@ -228,7 +223,7 @@ function Ticket() {
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Bar+Bank+Juhu+Mumbai'
 
 const BIBS = [
-  { color: '#5d94cb', title: 'THE DATE', icon: 'date', info: '13 DEC, SUNDAY', size: 44, line: 'TIME : 7 AM', rot: -2.5 },
+  { color: '#5d94cb', title: 'THE DATE', icon: 'date', info: '27 DEC, SUNDAY', size: 44, line: 'TIME : 7 AM', rot: -2.5 },
   { color: '#ee8b5a', title: 'THE VENUE', icon: 'venue', info: 'BAR BANK JUHU', size: 44, link: 'OPEN IN GOOGLE MAPS ↗', rot: 2 },
   { color: '#8f7fcf', title: 'THE DRESS CODE', icon: 'wear', info: 'ATHLEISURE', size: 54, line: 'COMFY · SPORTY · STYLISH', lineSize: 15, rot: -1.5 },
 ]
@@ -297,7 +292,7 @@ function Bib({ b }) {
 }
 
 // ---------- RSVP · a yoga mat that unrolls on tap ----------
-const IG_TAGS = ['barbank', 'sortmyscene', 'thesundayclub.ai'] // Instagram handles shown on the mat (each links to its profile)
+const IG_TAGS = ['thebarbank', 'sortmyscene', 'thesundayclub.ai'] // Instagram handles shown on the mat (each links to its profile)
 const RSVP_URL = 'https://sortmyscene.com/event/the-sunday-club-dec-13-2026'
 const MAT = { c: '#8f7fcf', d: '#6a5bab', l: '#b2a6e4', w: 340, top: 30, bottom: 230 }
 const MAT_WIDE_MQ = '(min-width: 900px)' // laptop: a longer, thinner mat
@@ -346,16 +341,125 @@ const MAT_FLAT = { body: '' }
 // switch the mat between its phone and laptop shape (also when the screen is resized)
 function setMatShape(wide) {
   MAT.w = wide ? 700 : 340
-  MAT.bottom = wide ? 225 : 275 // phones: a taller mat so the button + Instagram handles fit on it
+  MAT.bottom = wide ? 225 : 275
   const { w: W, top: T, bottom: B } = MAT, r = 8
   MAT_FLAT.body = `M${r} ${T} L${W - r} ${T} Q${W} ${T} ${W} ${T + r} L${W} ${B - r} Q${W} ${B} ${W - r} ${B} L${r} ${B} Q0 ${B} 0 ${B - r} L0 ${T + r} Q0 ${T} ${r} ${T} Z`
 }
 setMatShape(isWide())
 
-// Little line drawings around the RSVP: a gold paddle + ball (top left) and a few sparkles.
+// Little line drawings around the RSVP: a gold paddle + ball (top left), an orange smoothie (bottom right), a few sparkles.
+// ---- christmas edition: santa hat on the sun, garlands, snowfall (set XMAS = false to switch it all off) ----
+const XMAS = true
+
+function SantaHat() {
+  // classic santa hat; the fur band sits on the top of whatever round thing it's inside (the sun, the snooze knob)
+  const bumps = (cx, cy, rx, ry, n, r, fill) => Array.from({ length: n + 1 }, (_, i) => {
+    const a = Math.PI + (Math.PI * i) / n
+    return <circle key={i} cx={(cx + Math.cos(a) * rx).toFixed(1)} cy={(cy + Math.sin(a) * ry).toFixed(1)} r={r} fill={fill} />
+  })
+  return (
+    <svg className="ld-hat" viewBox="0 0 200 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="ldHatRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e8564c" /><stop offset=".55" stopColor="#cc3239" /><stop offset="1" stopColor="#931f28" /></linearGradient>
+        <linearGradient id="ldHatFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fffaf0" /><stop offset="1" stopColor="#f1e4cc" /></linearGradient>
+      </defs>
+      <path d="M30 146 C 34 98, 60 44, 106 30 C 144 20, 178 40, 192 76 C 202 104, 204 140, 200 166 C 192 140, 180 118, 166 106 C 158 100, 150 104, 152 114 C 158 126, 162 136, 166 146 Z" fill="url(#ldHatRed)" />
+      <path d="M152 114 C 150 104, 158 100, 166 106 C 180 118, 192 140, 200 166 C 188 144, 170 124, 152 114 Z" fill="#931f28" />
+      <path d="M60 112 C 68 80, 88 56, 116 46" stroke="#fff" strokeOpacity=".24" strokeWidth="7" fill="none" strokeLinecap="round" />
+      <path d="M110 130 C 114 108, 124 92, 144 82" stroke="#931f28" strokeOpacity=".35" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <path d="M22 146 Q100 122 178 146 L178 160 Q100 138 22 160 Z" fill="url(#ldHatFur)" />
+      {bumps(100, 151, 79, 15, 14, 11, '#eadcc2')}
+      {bumps(100, 148, 78, 14, 14, 10.5, 'url(#ldHatFur)')}
+      <g transform="translate(200 170)">
+        <circle r="14" fill="#eadcc2" />
+        {[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={(Math.cos(i * 1.047) * 7).toFixed(1)} cy={(Math.sin(i * 1.047) * 7 - 1).toFixed(1)} r="7.5" fill="url(#ldHatFur)" />)}
+      </g>
+    </svg>
+  )
+}
+
+// one swag of pine garland (210 wide), drawn once and repeated across the width
+const GARLAND_SWAG = (() => {
+  let seed = 7
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const greens = ['#2f6b45', '#3d8456', '#24573a', '#4f9a66']
+  const pt = (t) => [210 * t, 6 + 34 * 4 * t * (1 - t)]
+  const needles = [], lights = []
+  for (let k = 0; k <= 60; k++) {
+    const [x, y] = pt(k / 60)
+    for (let j = 0; j < 7; j++) {
+      const a = rnd() * Math.PI * 2, l = 7 + rnd() * 7
+      needles.push({ x1: x, y1: y, x2: x + Math.cos(a) * l, y2: y + Math.sin(a) * l * 0.8, c: greens[Math.floor(rnd() * 4)] })
+    }
+  }
+  for (let k = 1; k < 8; k++) {
+    const [x, y] = pt(k / 8)
+    lights.push(k % 4 === 2 ? { x, y, bauble: k === 2 ? '#d33a35' : '#e8b54a' } : { x: x + 3, y: y + 4 })
+  }
+  return { needles, lights }
+})()
+
+function Garland({ className = '' }) {
+  const [n, setN] = useState(() => Math.max(2, Math.round(window.innerWidth / 210)))
+  useEffect(() => {
+    const fit = () => setN(Math.max(2, Math.round(window.innerWidth / 210)))
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
+  return (
+    <div className={`ld-garland ${className}`} aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => (
+        <svg key={i} viewBox="0 0 210 80" preserveAspectRatio="none" style={{ width: `${100 / n}%` }}>
+          {GARLAND_SWAG.needles.map((d, k) => <line key={k} x1={d.x1.toFixed(1)} y1={d.y1.toFixed(1)} x2={d.x2.toFixed(1)} y2={d.y2.toFixed(1)} stroke={d.c} strokeWidth="1.6" strokeLinecap="round" />)}
+          {GARLAND_SWAG.lights.map((d, k) => d.bauble ? (
+            <g key={k}>
+              <line x1={d.x} y1={d.y} x2={d.x} y2={d.y + 14} stroke="#7a5a2a" strokeWidth="1" />
+              <rect x={d.x - 3} y={d.y + 12} width="6" height="4" rx="1" fill="#c9a24a" />
+              <circle cx={d.x} cy={d.y + 21} r="7" fill={d.bauble} />
+              <circle cx={d.x - 2.4} cy={d.y + 18.6} r="2" fill="#fff" opacity=".7" />
+            </g>
+          ) : (
+            <g key={k} className="ld-garland-light" style={{ animationDelay: `${(k * 0.37) % 1.6}s` }}>
+              <circle cx={d.x} cy={d.y} r="5" fill="#ffe7a0" opacity=".45" />
+              <circle cx={d.x} cy={d.y} r="2.4" fill="#fff4c8" />
+            </g>
+          ))}
+          {i > 0 && (
+            <g transform="translate(0 8)">
+              <path d="M0 0 C -14 -10, -18 8, 0 2 C 18 8, 14 -10, 0 0 Z" fill="#c8302e" />
+              <path d="M-2 2 L-8 18 M2 2 L8 18" stroke="#c8302e" strokeWidth="4" strokeLinecap="round" />
+              <circle r="3.5" fill="#a52424" />
+            </g>
+          )}
+        </svg>
+      ))}
+    </div>
+  )
+}
+
+// gentle snowfall over the whole invite (CSS-animated, taps go straight through)
+const SNOW = (() => {
+  let seed = 11
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  return Array.from({ length: 42 }, () => {
+    const big = rnd() > 0.8
+    return { x: rnd() * 100, s: big ? 5 + rnd() * 3 : 2 + rnd() * 3, o: 0.55 + rnd() * 0.4, d: 9 + rnd() * 9, dl: -rnd() * 18, sw: 10 + rnd() * 26 }
+  })
+})()
+
+function Snow() {
+  return (
+    <div className="ld-snow" aria-hidden="true">
+      {SNOW.map((f, i) => (
+        <i key={i} style={{ left: `${f.x}%`, width: f.s, height: f.s, opacity: f.o, animationDuration: `${f.d}s`, animationDelay: `${f.dl}s`, '--sw': `${f.sw}px` }} />
+      ))}
+    </div>
+  )
+}
+
 const SPARKLES = [
   { x: '38%', y: '14%', r: 7, c: 'gold' }, { x: '8%', y: '25%', r: 5, c: 'gold' }, { x: '88%', y: '30%', r: 6, c: 'gold' },
-  { x: '11%', y: '66%', r: 5, c: 'org' }, { x: '69%', y: '76%', r: 6, c: 'org' }, { x: '92%', y: '72%', r: 4, c: 'gold' }, { x: '64%', y: '94%', r: 5, c: 'gold' },
+  { x: '11%', y: '66%', r: 5, c: 'org' }, { x: '92%', y: '72%', r: 4, c: 'gold' }, { x: '64%', y: '94%', r: 5, c: 'gold' },
 ]
 const sparklePath = (r) => { const k = r * 0.28; return `M0 ${-r} Q${k} ${-k} ${r} 0 Q${k} ${k} 0 ${r} Q${-k} ${k} ${-r} 0 Q${-k} ${-k} 0 ${-r} Z` }
 
@@ -1020,7 +1124,8 @@ function ActivationCentres() {
 
       {/* closing RSVP, under the strip, in case they missed the yoga mat */}
       <div className="ld-final">
-        <p className="ld-details-eyebrow">13 dec · 7 am · bar bank juhu</p>
+        {XMAS && <Garland />}
+        <p className="ld-details-eyebrow">27 dec · 7 am · bar bank juhu</p>
         <h3 className="ld-details-title ld-title-mix">see you on <em>sunday</em></h3>
         <a className="ld-final-btn" href={RSVP_URL} target="_blank" rel="noreferrer">RSVP</a>
       </div>
@@ -1047,6 +1152,7 @@ function TicketScene({ name, onCue, onUnroll }) {
           <i className="ld-glow-grain" />
           <i className="ld-screen-fade" />
         </div>
+        {XMAS && <Garland />}
 
         <p className="ld-print-label">printing your ticket</p>
         <i className="ld-slot" />
@@ -1068,8 +1174,8 @@ function TicketScene({ name, onCue, onUnroll }) {
         <div className="ld-below">
           <div className="ld-brands">
             <div className="ld-brands-strip">
-              <div className="ld-brands-track">
-                {[0, 1].map((k) => (
+              <div className={`ld-brands-track${BRANDS_SLIDE ? '' : ' is-still'}`}>
+                {(BRANDS_SLIDE ? [0, 1] : [0]).map((k) => (
                   <div key={k} className="ld-brands-set" aria-hidden={k === 1}>
                     {BRANDS.map((b) => <span key={b.name} className="ld-brand"><img src={b.src} alt={k ? '' : b.name} style={{ '--h': `${b.h}px` }} draggable="false" /></span>)}
                   </div>
@@ -1508,6 +1614,7 @@ export default function Loader({ onDone }) {
       // the wake-up line steps aside and the name box takes its place
       tl.to('.ld-copy', { opacity: 0, y: -8, filter: 'blur(4px)', duration: 0.45, ease: 'power1.in' }, end + 0.25)
         .fromTo('.ld-ask', { opacity: 0, y: 12, visibility: 'hidden' }, { opacity: 1, y: 0, visibility: 'visible', duration: 0.7 }, end + 0.55)
+        .fromTo('.ld-garland-intro', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, end + 0.45)
         .add(() => { if (window.matchMedia('(pointer: fine)').matches) root.current.querySelector('.ld-ask-input')?.focus() }, end + 0.9)
         .addPause(end + 1.2)
         .to('.ld-ask', { opacity: 0, y: -8, filter: 'blur(4px)', duration: 0.5, ease: 'power2.in' }, end + 1.2)
@@ -1627,6 +1734,7 @@ export default function Loader({ onDone }) {
     const s = ((172 / 240) * tub.width) / face.width // clock face width → rim width
 
     gsap.set(q('.ld-tub-scene'), { visibility: 'visible' })
+    gsap.to(q('.ld-garland-intro'), { opacity: 0, y: -24, duration: 0.5, ease: 'power2.in' }) // garland comes down for the ice bucket
     gsap.timeline({ defaults: { ease: 'power2.inOut' } }).timeScale(1.5) // whole clock → tub change plays 1.5× faster
       .to(q('.ld-toggle, .ld-alarm-copy, .ld-sun'), { opacity: 0, duration: 0.6 }, 0)
       .to(q('.ld-bells'), { opacity: 0, y: 14, duration: 0.5 }, 0)
@@ -1874,7 +1982,7 @@ export default function Loader({ onDone }) {
     const brandsH = q('.ld-brands')[0].offsetHeight
     const cueH = q('.ld-scroll-cue')[0].offsetHeight
     // the top and bottom edges get a small fixed margin; the rest of the height goes between the pieces
-    const EDGE = Math.round(Math.max(18, H * 0.05)) // space above the heading
+    const EDGE = Math.round(Math.max(18, H * 0.05)) + (XMAS ? 34 : 0) // space above the heading (+ room for the garland)
     const EDGE_B = Math.max(EDGE, 62) // space below the scroll cue: keeps it clear of the sound control in the corner
     const IN = [1.25, 1.25, 0.8] // heading→ticket, ticket→logos, logos→cue (shares of the spare height)
     tScale = Math.max(1, Math.min(tScale, (H - copyH - brandsH - cueH - EDGE - EDGE_B - 40 * 3) / TH)) // laptops: shrink the ticket if short, keeping ~40px gaps
@@ -1962,9 +2070,11 @@ export default function Loader({ onDone }) {
           <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />{muted ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />}</svg>
         </button>
       </div>
+      {XMAS && <Snow />}
       <div className="ld-haze" />
       <div className="ld-rays" />
-      <div className="ld-sun-clip"><div className="ld-sun" /></div>
+      <div className="ld-sun-clip"><div className="ld-sun">{XMAS && <SantaHat />}</div></div>
+      {XMAS && <Garland className="ld-garland-intro" />}
       <div className="ld-reflection" />
       <div className="ld-horizon" />
 
@@ -1996,7 +2106,7 @@ export default function Loader({ onDone }) {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onKeyDown={onKeyDown}
-        />
+        >{XMAS && <SantaHat />}</button>
       </div>
 
       <div className="ld-clock">
