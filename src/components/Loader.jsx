@@ -192,7 +192,11 @@ const TICKET_PATH = (() => {
 // brand logos in public/assets/brands, all drawn in the same brown. h = height on a phone (balances wide vs tall logos)
 const BRANDS = [
   { name: 'A29 Wellbeing', src: '/assets/brands/a29-wellbeing.png', h: 54 },
-    { name: 'Kaivo', src: '/assets/brands/kaivo.png', h: 22 },
+  { name: 'Kaivo', src: '/assets/brands/kaivo.png', h: 22 },
+  { name: 'The Fitletic Kitchen', src: '/assets/brands/tfk.png', h: 40 },
+  { name: 'Less Care', src: '/assets/brands/lesscare.png', h: 17 },
+  { name: 'Bloodpp', src: '/assets/brands/bloodpp.png', h: 24 },
+  { name: 'Açaí by the Bay', src: '/assets/brands/acai-by-the-bay.png', h: 48 },
   // add the rest here as they come onboard; the strip starts sliding once there are 4 or more
 ]
 const BRANDS_SLIDE = BRANDS.length >= 4
@@ -294,7 +298,7 @@ function Bib({ b }) {
 
 // ---------- RSVP · a yoga mat that unrolls on tap ----------
 const IG_TAGS = ['thebarbank', 'sortmyscene', 'thesundayclub.ai'] // Instagram handles shown on the mat (each links to its profile)
-const RSVP_URL = 'https://sortmyscene.com/event/the-sunday-club-dec-13-2026'
+const RSVP_URL = 'https://sortmyscene.com/e/CQ9H5CEV'
 const MAT = { c: '#8f7fcf', d: '#6a5bab', l: '#b2a6e4', w: 340, top: 30, bottom: 230 }
 const MAT_WIDE_MQ = '(min-width: 900px)' // laptop: a longer, thinner mat
 const isWide = () => typeof window !== 'undefined' && window.matchMedia(MAT_WIDE_MQ).matches
