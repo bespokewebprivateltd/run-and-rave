@@ -197,6 +197,8 @@ const BRANDS = [
   { name: 'Less Care', src: '/assets/brands/lesscare.png', h: 17 },
   { name: 'Bloodpp', src: '/assets/brands/bloodpp.png', h: 24 },
   { name: 'Açaí by the Bay', src: '/assets/brands/acai-by-the-bay.png', h: 48 },
+  { name: 'Purvi Gandhi · Soulful Serenity', src: '/assets/brands/purvi-gandhi.png', h: 56 },
+  { name: 'KYN', src: '/assets/brands/kyn.png', h: 26 },
   // add the rest here as they come onboard; the strip starts sliding once there are 4 or more
 ]
 const BRANDS_SLIDE = BRANDS.length >= 4
