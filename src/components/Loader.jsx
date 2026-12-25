@@ -1992,7 +1992,7 @@ export default function Loader({ onDone }) {
     // the page runs under the phone's status bar and browser bar (viewport-fit=cover): keep the content clear of them
     const safe = q('.ld-safe')[0]
     const safeT = parseFloat(getComputedStyle(safe).paddingTop) || 0
-    const safeB = parseFloat(getComputedStyle(safe).paddingBottom) || 0
+    const safeB = Math.max(parseFloat(getComputedStyle(safe).paddingBottom) || 0, barBottom())
     const EDGE = Math.round(Math.max(18, H * 0.05)) + (XMAS ? 34 : 0) + safeT // space above the heading (+ room for the garland)
     const EDGE_B = Math.max(EDGE - safeT, 62) + safeB // space below the scroll cue: keeps it clear of the sound control in the corner
     const IN = [1.25, 1.25, 0.8] // heading→ticket, ticket→logos, logos→cue (shares of the spare height)
@@ -2010,6 +2010,20 @@ export default function Loader({ onDone }) {
     gsap.set(print, { top: slotTop + 5 })
     return { slotTop, tScale, restTop, landedY: (restTop - slotTop - 5) / tScale }
   }
+
+  // how much of the page sits under the browser's bottom bar (iPhone Safari): the page is drawn full-height underneath it
+  const barBottom = () => Math.max(0, Math.round(root.current.getBoundingClientRect().height - window.innerHeight))
+  useEffect(() => {
+    const set = () => {
+      const safe = root.current.querySelector('.ld-safe')
+      const b = Math.max(parseFloat(getComputedStyle(safe).paddingBottom) || 0, barBottom())
+      root.current.style.setProperty('--ld-bar-b', `${b}px`)
+    }
+    set()
+    window.addEventListener('resize', set)
+    window.visualViewport?.addEventListener('resize', set)
+    return () => { window.removeEventListener('resize', set); window.visualViewport?.removeEventListener('resize', set) }
+  }, [])
 
   // once the ticket has landed, keep everything in place if the window changes size
   const ticketLanded = useRef(false)

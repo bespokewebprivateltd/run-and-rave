@@ -18,6 +18,7 @@
 
   position: fixed;
   inset: 0;
+  height: 100lvh; /* phones: reach all the way down under Safari's bottom bar (it ignores 'bottom' then), so no solid colour band shows there */
   z-index: 100;
   overflow: hidden;
   overflow: clip; /* the frame itself can never be scrolled, not even by focus or scripts */
@@ -155,7 +156,7 @@
 .ld-ask-btn:disabled { opacity: .7; cursor: default; box-shadow: 0 0 10px 1px rgba(255, 214, 180, .45); }
 
 /* sound: the round mute button, bottom-right */
-.ld-sound { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom)); right: 14px; z-index: 60; display: flex; align-items: center; gap: 8px; }
+.ld-sound { position: absolute; bottom: calc(14px + var(--ld-bar-b, env(safe-area-inset-bottom))); right: 14px; z-index: 60; display: flex; align-items: center; gap: 8px; }
 .ld-mute {
   border: 1px solid rgba(255, 255, 255, .5); background: rgba(75, 46, 26, .28); /* reads on the blue sky and the cream pages */
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
@@ -362,7 +363,7 @@
 
 /* 1 · 2 · 3 instructions */
 .ld-steps {
-  position: absolute; left: 22px; right: 22px; bottom: calc(max(6%, 66px) + env(safe-area-inset-bottom)); /* clear of the sound control and the browser bar */
+  position: absolute; left: 22px; right: 22px; bottom: calc(max(6%, 66px) + var(--ld-bar-b, env(safe-area-inset-bottom))); /* clear of the sound control and the browser bar */
   display: flex; justify-content: space-between;
   margin: 0; padding: 16px 14px 14px; list-style: none;
   border-radius: 22px;
@@ -1025,7 +1026,7 @@ html, body { margin: 0; background: #8dbbe0; }
 .ld-garland-intro { z-index: 5; opacity: 0; }
 .ld-garland-light { animation: ld-twinkle 1.6s ease-in-out infinite alternate; }
 @keyframes ld-twinkle { from { opacity: .55; } to { opacity: 1; } }
-.ld-final { position: relative; padding-top: 96px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.ld-final { position: relative; padding-top: 96px; padding-bottom: calc(96px + var(--ld-bar-b, env(safe-area-inset-bottom))); }
 
 /* snowfall */
 .ld-snow { position: absolute; inset: 0; z-index: 55; overflow: hidden; pointer-events: none; }
