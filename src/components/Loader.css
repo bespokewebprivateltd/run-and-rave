@@ -155,7 +155,7 @@
 .ld-ask-btn:disabled { opacity: .7; cursor: default; box-shadow: 0 0 10px 1px rgba(255, 214, 180, .45); }
 
 /* sound: the round mute button, bottom-right */
-.ld-sound { position: absolute; bottom: 14px; right: 14px; z-index: 60; display: flex; align-items: center; gap: 8px; }
+.ld-sound { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom)); right: 14px; z-index: 60; display: flex; align-items: center; gap: 8px; }
 .ld-mute {
   border: 1px solid rgba(255, 255, 255, .5); background: rgba(75, 46, 26, .28); /* reads on the blue sky and the cream pages */
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
@@ -362,7 +362,7 @@
 
 /* 1 · 2 · 3 instructions */
 .ld-steps {
-  position: absolute; left: 22px; right: 22px; bottom: max(6%, 66px); /* clear of the sound control */
+  position: absolute; left: 22px; right: 22px; bottom: calc(max(6%, 66px) + env(safe-area-inset-bottom)); /* clear of the sound control and the browser bar */
   display: flex; justify-content: space-between;
   margin: 0; padding: 16px 14px 14px; list-style: none;
   border-radius: 22px;
@@ -680,6 +680,7 @@
   margin: 18px 0 0; font-family: var(--ld-font-small); font-weight: 600; font-size: 9.5px;
   letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; color: #4f86bf;
 }
+.ld-mat.is-open + .ld-mat-hint { display: none; } /* once unrolled, the faded hint stops holding space */
 .ld-mat-copy {
   position: absolute; left: 3%; right: 3%; top: 15%; height: 76%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -1000,6 +1001,10 @@
   .ld-rays, .ld-reflection, .ld-toggle-text, .ld-signoff-track, .ld-figure-svg, .ld-scroll-cue svg, .ld-mat-roll, .ld-mat-ring { animation: none; }
 }
 
+/* the page fills the whole phone screen, under the status bar and the browser bar (no solid colour bands) */
+html, body { margin: 0; background: #8dbbe0; }
+.ld-safe { position: absolute; width: 0; height: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); visibility: hidden; pointer-events: none; }
+
 /* ---------- christmas edition ---------- */
 /* santa hat: fur band sits ~a quarter of the way down the sun / knob */
 .ld-hat {
@@ -1020,7 +1025,7 @@
 .ld-garland-intro { z-index: 5; opacity: 0; }
 .ld-garland-light { animation: ld-twinkle 1.6s ease-in-out infinite alternate; }
 @keyframes ld-twinkle { from { opacity: .55; } to { opacity: 1; } }
-.ld-final { position: relative; padding-top: 96px; }
+.ld-final { position: relative; padding-top: 96px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 
 /* snowfall */
 .ld-snow { position: absolute; inset: 0; z-index: 55; overflow: hidden; pointer-events: none; }

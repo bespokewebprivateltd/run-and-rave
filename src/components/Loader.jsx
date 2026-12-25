@@ -300,7 +300,7 @@ function Bib({ b }) {
 
 // ---------- RSVP · a yoga mat that unrolls on tap ----------
 const IG_TAGS = ['thebarbank', 'sortmyscene', 'thesundayclub.ai'] // Instagram handles shown on the mat (each links to its profile)
-const RSVP_URL = 'https://sortmyscene.com/event/the-sunday-club-santa-run-and-rave-invites-dec-27-2026'
+const RSVP_URL = 'https://sortmyscene.com/e/CQ9H5CEV'
 const MAT = { c: '#8f7fcf', d: '#6a5bab', l: '#b2a6e4', w: 340, top: 30, bottom: 230 }
 const MAT_WIDE_MQ = '(min-width: 900px)' // laptop: a longer, thinner mat
 const isWide = () => typeof window !== 'undefined' && window.matchMedia(MAT_WIDE_MQ).matches
@@ -354,7 +354,6 @@ function setMatShape(wide) {
 }
 setMatShape(isWide())
 
-// Little line drawings around the RSVP: a gold paddle + ball (top left), an orange smoothie (bottom right), a few sparkles.
 // ---- christmas edition: santa hat on the sun, garlands, snowfall (set XMAS = false to switch it all off) ----
 const XMAS = true
 
@@ -464,6 +463,7 @@ function Snow() {
   )
 }
 
+// Little line drawings around the RSVP: a gold paddle + ball (top left) and a few sparkles.
 const SPARKLES = [
   { x: '38%', y: '14%', r: 7, c: 'gold' }, { x: '8%', y: '25%', r: 5, c: 'gold' }, { x: '88%', y: '30%', r: 6, c: 'gold' },
   { x: '11%', y: '66%', r: 5, c: 'org' }, { x: '92%', y: '72%', r: 4, c: 'gold' }, { x: '64%', y: '94%', r: 5, c: 'gold' },
@@ -1989,8 +1989,12 @@ export default function Loader({ onDone }) {
     const brandsH = q('.ld-brands')[0].offsetHeight
     const cueH = q('.ld-scroll-cue')[0].offsetHeight
     // the top and bottom edges get a small fixed margin; the rest of the height goes between the pieces
-    const EDGE = Math.round(Math.max(18, H * 0.05)) + (XMAS ? 34 : 0) // space above the heading (+ room for the garland)
-    const EDGE_B = Math.max(EDGE, 62) // space below the scroll cue: keeps it clear of the sound control in the corner
+    // the page runs under the phone's status bar and browser bar (viewport-fit=cover): keep the content clear of them
+    const safe = q('.ld-safe')[0]
+    const safeT = parseFloat(getComputedStyle(safe).paddingTop) || 0
+    const safeB = parseFloat(getComputedStyle(safe).paddingBottom) || 0
+    const EDGE = Math.round(Math.max(18, H * 0.05)) + (XMAS ? 34 : 0) + safeT // space above the heading (+ room for the garland)
+    const EDGE_B = Math.max(EDGE - safeT, 62) + safeB // space below the scroll cue: keeps it clear of the sound control in the corner
     const IN = [1.25, 1.25, 0.8] // heading→ticket, ticket→logos, logos→cue (shares of the spare height)
     tScale = Math.max(1, Math.min(tScale, (H - copyH - brandsH - cueH - EDGE - EDGE_B - 40 * 3) / TH)) // laptops: shrink the ticket if short, keeping ~40px gaps
     print.style.scale = String(tScale)
@@ -2077,6 +2081,7 @@ export default function Loader({ onDone }) {
           <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />{muted ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />}</svg>
         </button>
       </div>
+      <i className="ld-safe" aria-hidden="true" /> {/* measures the phone's safe areas for the ticket layout */}
       {XMAS && <Snow />}
       <div className="ld-haze" />
       <div className="ld-rays" />
